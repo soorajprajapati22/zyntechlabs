@@ -624,8 +624,8 @@ export const testimonials = [
 ]
 
 export const introImage = {
-  src: unsplash('photo-1526374965328-7f61d4dc18c5', 1000),
-  alt: 'Technology code and digital innovation background',
+  src: unsplash('photo-1519389950473-47ba0277781c', 1000),
+  alt: 'ZyntechAILabs team collaborating on AI software, cloud, and digital products',
 }
 
 export const faqs = [

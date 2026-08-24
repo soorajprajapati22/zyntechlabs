@@ -9,16 +9,39 @@ const initialForm = { name: '', email: '', message: '' }
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
-    setForm(initialForm)
+    setError('')
+    setSending(true)
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Failed to send message')
+      }
+
+      setSubmitted(true)
+      setForm(initialForm)
+    } catch (err) {
+      setError(err.message || 'Failed to send message. Please try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const infoItems = [
@@ -108,7 +131,7 @@ export default function Contact() {
                 </div>
                 <h3 className="text-lg font-semibold text-foreground sm:text-xl">Message received</h3>
                 <p className="mt-2 max-w-sm text-sm text-muted">
-                  Thanks for reaching out. This is a static demo form—connect a backend when you are ready to go live.
+                  Thanks for reaching out. We will get back to you within one business day.
                 </p>
                 <button
                   type="button"
@@ -174,8 +197,13 @@ export default function Contact() {
                     placeholder="Tell us about your project or learning goals..."
                   />
                 </div>
-                <button type="submit" className="btn-primary w-full sm:w-auto">
-                  Send message
+                {error ? (
+                  <p className="text-sm text-red-500" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+                <button type="submit" className="btn-primary w-full sm:w-auto" disabled={sending}>
+                  {sending ? 'Sending…' : 'Send message'}
                   <Send size={15} />
                 </button>
               </form>

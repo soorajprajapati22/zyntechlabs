@@ -10,6 +10,8 @@ import TechStack from '../components/TechStack'
 import Testimonials from '../components/Testimonials'
 import FAQ from '../components/FAQ'
 import Contact from '../components/Contact'
+import Seo from '../components/Seo'
+import { brand } from '../data/content'
 
 export default function HomePage() {
   const { hash } = useLocation()
@@ -30,6 +32,7 @@ export default function HomePage() {
 
   return (
     <>
+      <Seo description={brand.description} path="/" />
       <Hero />
       <Stats />
       <Intro />

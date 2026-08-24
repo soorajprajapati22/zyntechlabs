@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import { aboutCards, projects, services, values, whyUs } from '../data/content'
 import DetailPageLayout from '../components/DetailPageLayout'
+import Seo from '../components/Seo'
 
 const serviceIcons = {
   Brain,
@@ -143,19 +144,33 @@ export default function ContentDetailPage({ type: typeProp }) {
   }
 
   const related = catalog.items.filter((entry) => entry.id !== item.id).slice(0, 4)
+  const pageDescription =
+    item.description || item.summary || item.overview || brandFallbackDescription(item)
 
   return (
-    <DetailPageLayout
-      item={item}
-      backTo={catalog.backTo}
-      backLabel={catalog.backLabel}
-      allLabel={catalog.allLabel}
-      related={related}
-      relatedBasePath={catalog.relatedBasePath}
-      relatedLabel={catalog.relatedLabel}
-      overviewTitle={catalog.overviewTitle}
-      highlightsTitle={catalog.highlightsTitle}
-      icon={resolveIcon(type, item)}
-    />
+    <>
+      <Seo
+        title={item.title}
+        description={pageDescription}
+        path={`/${type}/${item.id}`}
+        image={item.image}
+      />
+      <DetailPageLayout
+        item={item}
+        backTo={catalog.backTo}
+        backLabel={catalog.backLabel}
+        allLabel={catalog.allLabel}
+        related={related}
+        relatedBasePath={catalog.relatedBasePath}
+        relatedLabel={catalog.relatedLabel}
+        overviewTitle={catalog.overviewTitle}
+        highlightsTitle={catalog.highlightsTitle}
+        icon={resolveIcon(type, item)}
+      />
+    </>
   )
+}
+
+function brandFallbackDescription(item) {
+  return `${item.title} — ZyntechAILabs AI software, development services, and technology education.`
 }
