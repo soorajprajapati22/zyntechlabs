@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #070b14;
+  --color-surface-raised: #0d1424;
+  --color-surface-card: #111a2e;
+  --color-border: #1e2d4a;
+  --color-foreground: #f8fafc;
+  --color-foreground-secondary: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-accent: #3b82f6;
+  --color-accent-bright: #60a5fa;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-glass: rgb(255 255 255 / 0.05);
+  --color-glass-border: rgb(255 255 255 / 0.1);
+  --color-input: rgb(7 11 20 / 0.6);
+  --color-nav-shadow: rgb(0 0 0 / 0.2);
+}
+
+html.light {
+  --color-surface: #f4f7fb;
+  --color-surface-raised: #eef2f9;
+  --color-surface-card: #ffffff;
+  --color-border: #d5deea;
+  --color-foreground: #0b1220;
+  --color-foreground-secondary: #334155;
+  --color-muted: #64748b;
+  --color-accent: #2563eb;
+  --color-accent-bright: #1d4ed8;
+  --color-violet: #7c3aed;
+  --color-cyan: #0891b2;
+  --color-glass: rgb(255 255 255 / 0.78);
+  --color-glass-border: rgb(15 23 42 / 0.08);
+  --color-input: #ffffff;
+  --color-nav-shadow: rgb(15 23 42 / 0.06);
+}
+
+html.dark {
+  --color-surface: #070b14;
+  --color-surface-raised: #0d1424;
+  --color-surface-card: #111a2e;
+  --color-border: #1e2d4a;
+  --color-foreground: #f8fafc;
+  --color-foreground-secondary: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-accent: #3b82f6;
+  --color-accent-bright: #60a5fa;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-glass: rgb(255 255 255 / 0.05);
+  --color-glass-border: rgb(255 255 255 / 0.1);
+  --color-input: rgb(7 11 20 / 0.6);
+  --color-nav-shadow: rgb(0 0 0 / 0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface font-sans text-foreground antialiased transition-colors duration-300;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent/40 text-foreground;
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply scroll-mt-16 py-10 sm:scroll-mt-20 sm:py-14 lg:py-20;
+  }
+
+  .section-wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-surface {
+    background-color: var(--color-glass);
+    border: 1px solid var(--color-glass-border);
+    @apply rounded-xl backdrop-blur-xl transition duration-300 sm:rounded-2xl;
+  }
+
+  .card-surface:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-glass-border));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-violet px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-accent/20 transition hover:brightness-110 sm:px-6 sm:py-3;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-glass-border bg-glass px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-accent/40 sm:px-6 sm:py-3;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-glass-border bg-glass px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-bright sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.18em];
+  }
+
+  .link-more {
+    @apply mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-accent-bright sm:mt-3 sm:text-xs;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: var(--color-glass);
+    border: 1px solid var(--color-glass-border);
+    @apply backdrop-blur-xl;
+  }
+
+  .glow-bg {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, color-mix(in srgb, var(--color-violet) 14%, transparent), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 50%, color-mix(in srgb, var(--color-cyan) 8%, transparent), transparent);
+  }
+
+  html.light .glow-bg {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, color-mix(in srgb, var(--color-violet) 10%, transparent), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 50%, color-mix(in srgb, var(--color-cyan) 6%, transparent), transparent);
+  }
+
+  .grid-bg {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-foreground) 3.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-foreground) 3.5%, transparent) 1px, transparent 1px);
+  }
+
+  @media (min-width: 640px) {
+    .grid-bg {
+      background-size: 48px 48px;
+    }
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-bright via-violet to-cyan bg-clip-text text-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

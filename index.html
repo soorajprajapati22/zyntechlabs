@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ZyntechAILabs — AI-first technology company helping businesses automate, grow, and scale through intelligent software while empowering students with industry-ready education."
+    />
+    <meta name="theme-color" content="#070b14" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('zyntech-theme')
+          var preference = stored || 'system'
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var resolved =
+            preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
+          document.documentElement.classList.add(resolved)
+          document.documentElement.style.colorScheme = resolved
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) {
+            meta.setAttribute('content', resolved === 'dark' ? '#070b14' : '#f4f7fb')
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content="ZyntechAILabs | Innovate. Automate. Elevate." />
+    <meta
+      property="og:description"
+      content="AI-first technology company helping businesses automate, grow, and scale through intelligent software while empowering students with industry-ready education."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&q=80&auto=format&fit=crop"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ZyntechAILabs | Innovate. Automate. Elevate." />
+    <meta
+      name="twitter:description"
+      content="AI-first technology company helping businesses automate, grow, and scale through intelligent software."
+    />
+    <meta
+      name="twitter:image"
+      content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&q=80&auto=format&fit=crop"
+    />
+    <title>ZyntechAILabs | Innovate. Automate. Elevate.</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
