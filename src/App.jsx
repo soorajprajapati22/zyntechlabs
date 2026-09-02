@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import ChatBot from './components/ChatBot'
 import HomePage from './pages/HomePage'
 import ContentDetailPage from './pages/ContentDetailPage'
 
@@ -25,6 +26,7 @@ function App() {
             </Routes>
           </main>
           <Footer />
+          <ChatBot />
           <WhatsAppFloat />
         </div>
       </BrowserRouter>
