@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { brand, navLinks } from '../data/content'
+import BrandLogo from './BrandLogo'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -8,11 +9,8 @@ export default function Footer() {
     <footer className="border-t border-glass-border bg-surface py-8 sm:py-12">
       <div className="section-wrap flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-sm">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-violet text-xs font-bold text-white sm:h-9 sm:w-9 sm:rounded-xl sm:text-sm">
-              Z
-            </span>
-            <span className="text-sm font-bold text-foreground sm:text-base">{brand.name}</span>
+          <Link to="/" className="inline-flex">
+            <BrandLogo className="h-10 w-auto max-w-[14rem] object-contain sm:h-11 sm:max-w-[16rem]" />
           </Link>
           <p className="mt-2 text-xs font-medium text-accent-bright sm:mt-3 sm:text-sm">
             {brand.tagline}

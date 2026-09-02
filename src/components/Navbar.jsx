@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { brand, navLinks } from '../data/content'
+import { navLinks } from '../data/content'
+import BrandLogo from './BrandLogo'
 import ThemeToggle from './ThemeToggle'
 
 function sectionPath(hash) {
@@ -40,14 +41,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="section-wrap flex h-14 items-center justify-between sm:h-16">
-        <Link to="/" className="group flex min-w-0 items-center gap-2" onClick={close}>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-violet text-xs font-bold text-white shadow-md shadow-accent/25 sm:h-9 sm:w-9 sm:rounded-xl sm:text-sm">
-            Z
-          </span>
-          <span className="truncate text-sm font-bold tracking-tight text-foreground sm:text-base">
-            <span className="sm:hidden">Zyntech</span>
-            <span className="hidden sm:inline">{brand.name}</span>
-          </span>
+        <Link to="/" className="group flex min-w-0 items-center" onClick={close}>
+          <BrandLogo />
         </Link>
 
         <ul className="hidden items-center gap-0.5 lg:flex">
