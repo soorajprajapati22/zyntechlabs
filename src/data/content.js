@@ -1,15 +1,15 @@
 export const brand = {
-  name: 'ZyntechAILabs',
+  name: 'Zyntech AI Labs',
   domain: 'zyntechlabs.com',
-  tagline: 'Innovate. Automate. Elevate.',
+  tagline: 'Learn. Build. Solve.',
   description:
-    'ZyntechAILabs is an AI-first technology company helping businesses automate, grow, and scale through intelligent software solutions while empowering students and professionals with industry-ready technology education.',
+    'Zyntech AI Labs helps businesses and individuals leverage technology through managed IT services, remote engineering support, AI-powered automation, software solutions and practical technical education.',
   longDescription:
-    'At ZyntechAILabs, we believe technology should solve real-world problems. We are a full-service AI and technology company focused on creating intelligent software, automating business operations, developing modern web and mobile applications, and delivering enterprise-grade IT solutions. Alongside our development services, we are building one of the most practical technology learning platforms where students, developers, and professionals can master AI, programming, cloud computing, automation, cybersecurity, and software development through real-world projects.',
+    'Zyntech AI Labs is a technology-focused company delivering managed IT services, job support and remote engineer support, MSP staffing, AI and workflow automation, software and web development, CRM/ERP/HRMS and SaaS solutions, digital marketing, and technical education with career development.',
   mission:
-    'To simplify technology through innovation while making advanced technical education accessible to everyone.',
+    'To make technology more accessible, practical and useful for businesses and individuals through innovation, learning and implementation.',
   vision:
-    'To become one of the world\'s leading AI-driven technology companies that transforms businesses and empowers millions through education.',
+    'To build technology-driven solutions that help businesses improve operations and help individuals develop future-ready technical skills.',
 }
 
 const unsplash = (id, w = 800) =>
@@ -24,14 +24,14 @@ export const aboutCards = [
     image: unsplash('photo-1522071820081-009f0129c71c'),
     imageAlt: 'Team collaborating on technology projects',
     description:
-      'To simplify technology through innovation while making advanced technical education accessible to everyone.',
+      'To make technology more accessible, practical and useful for businesses and individuals through innovation, learning and implementation.',
     details:
-      'We exist to remove complexity from technology. Whether you are launching a product, modernizing operations, or starting a tech career, we turn advanced tools into practical outcomes you can use every day.',
+      'We help organisations improve operations and help individuals build future-ready skills — with practical IT services, AI automation, software solutions and hands-on education.',
     highlights: [
-      'Innovation that solves real business problems',
-      'Accessible education for students and professionals',
-      'Practical, project-driven delivery',
-      'Technology that is simple to adopt and scale',
+      'Practical technology for real business needs',
+      'Accessible learning for students and professionals',
+      'Implementation-focused delivery',
+      'Clear communication and useful outcomes',
     ],
   },
   {
@@ -42,14 +42,14 @@ export const aboutCards = [
     image: unsplash('photo-1451187580459-43490279c0fa'),
     imageAlt: 'Global digital technology and innovation concept',
     description:
-      "To become one of the world's leading AI-driven technology companies that transforms businesses and empowers millions through education.",
+      'To build technology-driven solutions that help businesses improve operations and help individuals develop future-ready technical skills.',
     details:
-      'We are building an AI-powered technology ecosystem—software, infrastructure, automation, and learning under one roof—so organizations and people can thrive in the AI era.',
+      'We are building connected capabilities across IT services, AI and digital solutions, and education — so businesses and learners can move forward with confidence.',
     highlights: [
-      'Global AI-driven technology leadership',
-      'Business transformation at every scale',
-      'Education that empowers millions of learners',
-      'A single trusted partner for growth and skills',
+      'Stronger business operations through technology',
+      'Future-ready skills for individuals',
+      'Practical AI and automation adoption',
+      'Long-term partnerships built on trust',
     ],
   },
 ]
@@ -61,7 +61,7 @@ export const values = [
     category: 'Core value',
     description: 'We push ideas into products that create measurable impact.',
     details:
-      'Innovation at ZyntechAILabs means shipping intelligent solutions—not buzzwords. We experiment with AI, modern stacks, and automation to deliver outcomes clients can measure.',
+      'Innovation at Zyntech AI Labs means practical solutions — not buzzwords. We apply AI, modern stacks and automation where they create useful, measurable improvement.',
     highlights: [
       'AI-first product thinking',
       'Rapid prototyping and iteration',
@@ -149,45 +149,47 @@ export const values = [
 ]
 
 export const hero = {
-  heading: 'Build Smarter Businesses with AI.',
-  headingSecondary: "Learn Tomorrow's Technology Today.",
+  heading: 'Technology, AI & IT Solutions',
+  headingSecondary: 'That Help Businesses Move Forward.',
   image: unsplash('photo-1677442136019-21780ecad995', 1200),
-  imageAlt: 'Artificial intelligence and modern software development',
+  imageAlt: 'Technology, AI and IT solutions for modern businesses',
   subheading:
-    'We design intelligent software, automate businesses, develop modern applications, and train the next generation of technology professionals.',
+    'Zyntech AI Labs helps businesses and individuals leverage technology through managed IT services, remote engineering support, AI-powered automation, software solutions and practical technical education.',
   ctas: [
-    { label: 'Start Your Project', href: '#contact', variant: 'primary' },
-    { label: 'Explore Courses', href: '#services', variant: 'secondary' },
-    { label: 'Book Free Consultation', href: '#contact', variant: 'ghost' },
+    { label: 'Explore Our Services', href: '/services/rmm-automation', variant: 'primary' },
+    { label: 'Contact Us', href: '/contact', variant: 'secondary' },
   ],
   rotatingPhrases: [
-    'AI',
-    'Automate',
-    'Innovate',
-    'Build Software',
-    'Web & Mobile',
+    'Managed IT',
+    'Job Support',
+    'AI Automation',
+    'Software',
     'Cloud',
-    'Cybersecurity',
-    'Learn Tech',
-    'Scale Up',
+    'TechLaunch',
+    'MSP Staffing',
   ],
 }
 
-export const stats = [
-  { value: 100, suffix: '+', label: 'Projects Delivered' },
-  { value: 500, suffix: '+', label: 'Students Trained' },
-  { value: 50, suffix: '+', label: 'Business Clients' },
-  { value: 20, suffix: '+', label: 'Technologies' },
-  { value: 99, suffix: '%', label: 'Client Satisfaction' },
+/** Focus areas for home (no unverified metrics) */
+export const focusAreas = [
+  { label: 'Managed IT & Operations' },
+  { label: 'Job Support / Engineer Support' },
+  { label: 'AI & Workflow Automation' },
+  { label: 'Software & Business Systems' },
+  { label: 'TechLaunch Training' },
 ]
 
+/** @deprecated Use mainNav from ./navigation — kept for temporary home section links */
 export const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'Stack', href: '#tech-stack' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Job Support', href: '/job-support' },
+  { label: 'TechLaunch', href: '/techlaunch' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Scripts', href: '/scripts' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Testimonials', href: '/testimonials' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const services = [
@@ -389,7 +391,7 @@ export const projects = [
       'Analytics on response quality and volume',
     ],
     tags: ['OpenAI', 'Python', 'React'],
-    outcome: '70% faster response times',
+    status: 'Demo',
     image: unsplash('photo-1555949963-aa79dcee981c', 800),
     imageAlt: 'AI chatbot and conversational interface',
   },
@@ -408,7 +410,7 @@ export const projects = [
       'Reporting for leadership visibility',
     ],
     tags: ['Node.js', 'React', 'PostgreSQL'],
-    outcome: '3x sales visibility',
+    status: 'Prototype',
     image: unsplash('photo-1551288049-bebda4e38f71', 800),
     imageAlt: 'CRM dashboard with sales analytics',
   },
@@ -427,7 +429,7 @@ export const projects = [
       'Cost and security optimization',
     ],
     tags: ['Azure', 'Linux', 'Security'],
-    outcome: '40% lower ops cost',
+    status: 'Internal Project',
     image: unsplash('photo-1451187580459-43490279c0fa', 800),
     imageAlt: 'Cloud migration and enterprise infrastructure',
   },
@@ -446,7 +448,7 @@ export const projects = [
       'Placement-oriented curriculum',
     ],
     tags: ['React', 'MongoDB', 'AWS'],
-    outcome: '500+ students trained',
+    status: 'Prototype',
     image: unsplash('photo-1522202176988-66273c2fd55f', 800),
     imageAlt: 'Online learning platform and student collaboration',
   },
@@ -625,7 +627,7 @@ export const testimonials = [
 
 export const introImage = {
   src: unsplash('photo-1519389950473-47ba0277781c', 1000),
-  alt: 'ZyntechAILabs team collaborating on AI software, cloud, and digital products',
+  alt: 'Zyntech AI Labs team collaborating on technology, IT and digital solutions',
 }
 
 export const faqs = [
@@ -672,12 +674,12 @@ export const faqs = [
 ]
 
 export const contact = {
-  email: 'hello@zyntechlabs.com',
-  phone: '+91 78761 21416',
-  whatsappNumber: '917876121416',
+  email: 'zyntechailabs@gmail.com',
+  phone: '991-565-8425',
+  whatsappNumber: '919915658425',
   whatsappMessage:
-    "Hi ZyntechAILabs! I'm interested in your AI, software development, web/mobile apps, cloud, automation, and training services. Please share more details.",
-  address: 'Remote-first · Serving clients worldwide',
+    "Hi Zyntech AI Labs! I'm interested in your IT services, job support, AI automation, software solutions, or TechLaunch training. Please share more details.",
+  address: '410, Third Floor, Noor Homes, Mohali, Punjab – 140307, India',
   hours: 'Mon–Fri, 9:00 AM – 6:00 PM',
 }
 

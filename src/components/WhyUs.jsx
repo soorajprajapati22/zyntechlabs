@@ -1,28 +1,23 @@
-import { Link } from 'react-router-dom'
 import {
+  Briefcase,
   Cpu,
-  Globe2,
   Headphones,
-  Layers,
-  Link2,
   Sparkles,
   Users,
-  Wallet,
+  Wrench,
 } from 'lucide-react'
-import { whyUs } from '../data/content'
+import { whyChooseUs } from '../data/homeContent'
 import { staggerDelay } from '../lib/motion'
 import AnimatedSection from './ui/AnimatedSection'
 import SectionHeading from './ui/SectionHeading'
 
 const icons = {
+  Cpu,
+  Wrench,
+  Briefcase,
+  Headset: Headphones,
   Sparkles,
   Users,
-  Link2,
-  Wallet,
-  Cpu,
-  Layers,
-  Headphones,
-  Globe2,
 }
 
 export default function WhyUs() {
@@ -30,35 +25,27 @@ export default function WhyUs() {
     <section id="why-us" className="section-pad bg-surface-raised/50">
       <div className="section-wrap">
         <SectionHeading
-          eyebrow="Why choose us"
-          title="Your technology partner for growth and learning"
-          description="We combine software engineering, infrastructure, and education so businesses and professionals thrive in the AI era."
+          eyebrow="Why Choose Zyntech AI Labs"
+          title="Genuine strengths we bring to every engagement"
+          description="We highlight practical capabilities — not unsupported statistics, certifications or invented client claims."
         />
 
-        <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-          {whyUs.map((item, index) => {
+        <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {whyChooseUs.map((item, index) => {
             const Icon = icons[item.icon]
             return (
-              <AnimatedSection
-                key={item.id}
-                delay={staggerDelay(index, 0.05)}
-                variant="fadeUp"
-              >
-                <Link
-                  to={`/why-us/${item.id}`}
-                  className="block h-full min-w-0 rounded-xl border border-glass-border bg-surface-card/60 p-4 text-left transition hover:-translate-y-0.5 hover:border-violet/40 sm:rounded-2xl sm:p-5"
-                >
+              <AnimatedSection key={item.id} delay={staggerDelay(index, 0.05)} variant="fadeUp">
+                <div className="h-full min-w-0 rounded-xl border border-glass-border bg-surface-card/60 p-4 sm:rounded-2xl sm:p-5">
                   <div className="mb-2.5 text-violet sm:mb-3">
-                    {Icon && <Icon size={20} strokeWidth={1.75} />}
+                    {Icon ? <Icon size={20} strokeWidth={1.75} /> : null}
                   </div>
                   <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-base">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted sm:mt-2 sm:line-clamp-none sm:text-sm">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">
                     {item.description}
                   </p>
-                  <span className="link-more">Open details</span>
-                </Link>
+                </div>
               </AnimatedSection>
             )
           })}

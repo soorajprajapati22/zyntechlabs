@@ -1,171 +1,73 @@
 import { Link } from 'react-router-dom'
-
-import {
-
-  Brain,
-
-  Cloud,
-
-  Globe,
-
-  GraduationCap,
-
-  LayoutDashboard,
-
-  Megaphone,
-
-  Network,
-
-  Shield,
-
-  Smartphone,
-
-  Workflow,
-
-} from 'lucide-react'
-
-import { services } from '../data/content'
-
+import { ArrowRight } from 'lucide-react'
+import { whatWeDoServices } from '../data/whatWeDo'
 import { staggerDelay } from '../lib/motion'
-
 import AnimatedSection from './ui/AnimatedSection'
-
 import ResponsiveImage from './ui/ResponsiveImage'
-
 import SectionHeading from './ui/SectionHeading'
 
-
-
-const icons = {
-
-  Brain,
-
-  LayoutDashboard,
-
-  Globe,
-
-  Smartphone,
-
-  Cloud,
-
-  Network,
-
-  Workflow,
-
-  Shield,
-
-  Megaphone,
-
-  GraduationCap,
-
-}
-
-
+const homeServices = whatWeDoServices.filter((service) =>
+  [
+    'rmm-automation',
+    'msp-staffing',
+    'ai-automation',
+    'website-development',
+    'crm',
+    'edtech-solutions',
+    'microsoft-365',
+    'digital-marketing',
+  ].includes(service.id),
+)
 
 export default function Services() {
-
   return (
-
-    <section id="services" className="section-pad bg-surface-raised/50">
-
+    <section id="services" className="section-pad">
       <div className="section-wrap">
-
         <SectionHeading
-
-          eyebrow="What we do"
-
-          title="Full-stack technology services"
-
-          description="From AI and custom software to cloud, security, marketing, and hands-on education—one trusted partner."
-
+          eyebrow="What We Do"
+          title="Technology services for business and growth"
+          description="Managed IT, remote technical resources, AI automation, software solutions and education — explore the full catalogue under What We Do."
         />
 
-
-
-        <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-
-          {services.map((service, index) => {
-
-            const Icon = icons[service.icon]
-
-            return (
-
-              <AnimatedSection
-
-                key={service.id}
-
-                delay={staggerDelay(index, 0.04)}
-
-                variant="scaleIn"
-
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {homeServices.map((service, index) => (
+            <AnimatedSection key={service.id} delay={staggerDelay(index)} className="h-full">
+              <Link
+                to={`/services/${service.id}`}
+                className="card-surface group flex h-full flex-col overflow-hidden"
               >
-
-                <Link
-
-                  to={`/services/${service.id}`}
-
-                  className="card-surface group flex h-full min-w-0 flex-col overflow-hidden"
-
-                >
-
-                  {service.image && (
-
-                    <ResponsiveImage
-
-                      src={service.image}
-
-                      alt={service.imageAlt}
-
-                      aspectRatio="aspect-[16/10]"
-
-                      sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 25vw"
-
-                      className="rounded-none border-0"
-
-                    />
-
-                  )}
-
-                  <div className="flex flex-1 flex-col p-4 sm:p-5">
-
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-accent/20 to-violet/20 text-accent-bright sm:mb-4 sm:h-11 sm:w-11 sm:rounded-xl">
-
-                      {Icon && <Icon size={20} strokeWidth={1.75} />}
-
-                    </div>
-
-                    <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-base">
-
-                      {service.title}
-
-                    </h3>
-
-                    <p className="mt-1.5 line-clamp-3 flex-1 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">
-
-                      {service.description}
-
-                    </p>
-
-                    <span className="link-more">Open details</span>
-
-                  </div>
-
-                </Link>
-
-              </AnimatedSection>
-
-            )
-
-          })}
-
+                <ResponsiveImage
+                  src={service.image}
+                  alt={service.imageAlt || service.title}
+                  aspectRatio="aspect-[16/10]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-bright">
+                    {service.category}
+                  </p>
+                  <h3 className="mt-1.5 text-sm font-semibold text-foreground">{service.title}</h3>
+                  <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">{service.description}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-accent-bright">
+                    Learn more
+                    <ArrowRight size={12} className="transition group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            </AnimatedSection>
+          ))}
         </div>
 
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/services" className="btn-secondary">
+            View all services
+          </Link>
+          <Link to="/job-support" className="btn-primary">
+            Job Support / Engineer Support
+            <ArrowRight size={15} />
+          </Link>
+        </div>
       </div>
-
     </section>
-
   )
-
 }
-
-

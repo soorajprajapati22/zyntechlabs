@@ -1,15 +1,14 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Hero from '../components/Hero'
-import Stats from '../components/Stats'
+import FocusAreas from '../components/FocusAreas'
 import Intro from '../components/Intro'
 import Services from '../components/Services'
+import TechnologyInnovation from '../components/TechnologyInnovation'
 import Projects from '../components/Projects'
+import TechLaunchPreview from '../components/TechLaunchPreview'
 import WhyUs from '../components/WhyUs'
-import TechStack from '../components/TechStack'
-import Testimonials from '../components/Testimonials'
-import FAQ from '../components/FAQ'
-import Contact from '../components/Contact'
+import HomeFinalCta from '../components/HomeFinalCta'
 import Seo from '../components/Seo'
 import { brand } from '../data/content'
 
@@ -34,15 +33,14 @@ export default function HomePage() {
     <>
       <Seo description={brand.description} path="/" />
       <Hero />
-      <Stats />
+      <FocusAreas />
       <Intro />
       <Services />
+      <TechnologyInnovation />
       <Projects />
+      <TechLaunchPreview />
       <WhyUs />
-      <TechStack />
-      <Testimonials />
-      <FAQ />
-      <Contact />
+      <HomeFinalCta />
     </>
   )
 }

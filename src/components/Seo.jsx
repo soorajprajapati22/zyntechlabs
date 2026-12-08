@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { brand } from '../data/content'
 
 const SITE_URL = `https://${brand.domain}`
-const DEFAULT_TITLE = `${brand.name} | AI Software, Web Apps & Technology Education`
+const DEFAULT_TITLE = `${brand.name} | Learn. Build. Solve.`
 const DEFAULT_DESCRIPTION = brand.description
 
 function upsertMeta(attr, key, content) {

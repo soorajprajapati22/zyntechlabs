@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { brand, hero } from '../data/content'
 import { useIsCompact } from '../hooks/useMediaQuery'
@@ -92,12 +93,19 @@ export default function Hero() {
               className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:justify-start"
               {...fade(0.2)}
             >
-              {hero.ctas.map((cta) => (
-                <a key={cta.label} href={cta.href} className={buttonStyles[cta.variant]}>
-                  {cta.label}
-                  {cta.variant === 'primary' && <ArrowRight size={15} />}
-                </a>
-              ))}
+              {hero.ctas.map((cta) =>
+                cta.href.startsWith('#') ? (
+                  <a key={cta.label} href={cta.href} className={buttonStyles[cta.variant]}>
+                    {cta.label}
+                    {cta.variant === 'primary' && <ArrowRight size={15} />}
+                  </a>
+                ) : (
+                  <Link key={cta.label} to={cta.href} className={buttonStyles[cta.variant]}>
+                    {cta.label}
+                    {cta.variant === 'primary' && <ArrowRight size={15} />}
+                  </Link>
+                ),
+              )}
             </motion.div>
           </div>
 
